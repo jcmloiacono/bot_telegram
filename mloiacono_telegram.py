@@ -18,6 +18,7 @@ bot.
 """
 
 import logging
+import os
 
 from telegram.ext import Updater, CommandHandler, MessageHandler, Filters
 
@@ -71,7 +72,10 @@ def main():
     # Create the Updater and pass it your bot's token.
     # Make sure to set use_context=True to use the new context based callbacks
     # Post version 12 this will no longer be necessary
-    updater = Updater("1226290558:AAG3CwYPZr56H7SV5JGADMyYy-4_zClCtlg", use_context=True)
+    token = os.environ.get('TELEGRAM_BOT_TOKEN')
+    if not token:
+        raise RuntimeError('Set the TELEGRAM_BOT_TOKEN environment variable before starting the bot.')
+    updater = Updater(token, use_context=True)
 
     # Get the dispatcher to register handlers
     dp = updater.dispatcher
